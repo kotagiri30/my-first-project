@@ -1,38 +1,175 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sravani's Website</title>
-    <style>
-        body {
-            background: #f5e6ff;
-            text-align: center;
-            font-family: Arial;
-            padding: 50px;
-        }
-        h1 {
-            color: purple;
-        }
-        p {
-            font-size: 18px;
-        }
-        button {
-            background: purple;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySphere | Student Space</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f6f3ff;
+ color:#292342;
+}
+header{
+ background:#6652a3;
+ color:white;
+ padding:28px 22px;
+ border-radius:0 0 28px 28px;
+}
+header h1{margin:0;font-size:29px}
+header p{color:#eee8ff}
+main{padding:20px;max-width:650px;margin:auto}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:18px;
+ margin:15px 0;
+ box-shadow:0 4px 15px #29234210;
+}
+h2{font-size:19px;color:#59468e}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border:1px solid #ded7f0;
+ border-radius:10px;
+ font-size:15px;
+}
+button{
+ background:#705bb0;
+ color:white;
+ border:0;
+ padding:12px 17px;
+ border-radius:10px;
+ font-size:14px;
+ cursor:pointer;
+}
+.task{
+ padding:12px;
+ background:#f5f1ff;
+ border-radius:10px;
+ margin:8px 0;
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ align-items:center;
+}
+.done{text-decoration:line-through;opacity:.55}
+nav{
+ display:flex;
+ justify-content:space-around;
+ background:white;
+ padding:15px 5px;
+ position:sticky;
+ bottom:0;
+}
+nav button{padding:10px;background:#eee9fa;color:#59468e}
+.small{font-size:13px;color:#777}
+</style>
 </head>
 <body>
 
-    <h1>Welcome to My Website!</h1>
-    <h2>Hi, I'm Sravani ❤️</h2>
+<header>
+ <p>YOUR PERSONAL LEARNING SPACE ✨</p>
+ <h1>StudySphere</h1>
+ <p>Learn. Plan. Grow.</p>
+ <h3>Welcome, Student! 💜</h3>
+</header>
 
-    <p>I'm a BSc student.</p>
-    <p>I'm learning C, Python and Web Development.</p>
+<main>
+ <section class="card">
+  <h2>🌷 Your Daily Reminder</h2>
+  <p>Small steps every day create big changes.</p>
+  <p class="small">Make today count!</p>
+ </section>
 
-    <button>My First Project</button>
+ <section class="card" id="planner">
+  <h2>📚 My Study Planner</h2>
+  <input id="taskInput" placeholder="Enter your study task">
+  <button onclick="addTask()">+ Add Task</button>
+  <div id="taskList"></div>
+ </section>
 
+ <section class="card" id="notes">
+  <h2>📝 My Notes</h2>
+  <textarea id="myNotes" rows="5"
+  placeholder="Write your important notes here..."></textarea>
+  <button onclick="saveNotes()">Save Notes</button>
+  <p id="noteStatus" class="small"></p>
+ </section>
+
+ <section class="card" id="english">
+  <h2>💬 English Corner</h2>
+  <p>Today's speaking topic:</p>
+  <h3>Describe your daily routine.</h3>
+  <p class="small">Try speaking for 2 minutes in English!</p>
+  <button onclick="newTopic()">Next Topic</button>
+  <p id="topic"></p>
+ </section>
+
+ <section class="card">
+  <h2>🌟 A Little Motivation</h2>
+  <p id="quote">Believe in your learning journey.</p>
+  <button onclick="newQuote()">New Motivation</button>
+ </section>
+</main>
+
+<nav>
+ <button onclick="go('planner')">📚 Planner</button>
+ <button onclick="go('notes')">📝 Notes</button>
+ <button onclick="go('english')">💬 English</button>
+</nav>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
+
+function showTasks(){
+ document.getElementById("taskList").innerHTML="";
+ tasks.forEach((task,i)=>{
+  let div=document.createElement("div");
+  div.className="task";
+  let span=document.createElement("span");
+  span.textContent=task.name;
+  if(task.done)span.className="done";
+  let btn=document.createElement("button");
+  btn.textContent=task.done?"Undo":"Done";
+  btn.onclick=()=>{tasks[i].done=!tasks[i].done;saveTasks()};
+  div.append(span,btn);
+  document.getElementById("taskList").append(div);
+ });
+}
+function addTask(){
+ let input=document.getElementById("taskInput");
+ if(!input.value.trim())return;
+ tasks.push({name:input.value.trim(),done:false});
+ input.value="";
+ saveTasks();
+}
+function saveTasks(){
+ localStorage.setItem("tasks",JSON.stringify(tasks));
+ showTasks();
+}
+function saveNotes(){
+ localStorage.setItem("myNotes",document.getElementById("myNotes").value);
+ document.getElementById("noteStatus").textContent="Notes saved successfully! 💜";
+}
+document.getElementById("myNotes").value=localStorage.getItem("myNotes")||"";
+
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+let topics=["Talk about your favourite subject.","Describe your college.","What are your future goals?","Talk about your best learning experience."];
+function newTopic(){
+ document.getElementById("topic").textContent=topics[Math.floor(Math.random()*topics.length)];
+}
+let quotes=["Keep learning, keep growing! 🌱","Your dreams deserve your effort. ✨","Progress is better than perfection. 💜"];
+function newQuote(){
+ document.getElementById("quote").textContent=quotes[Math.floor(Math.random()*quotes.length)];
+}
+showTasks();
+</script>
 </body>
 </html>
